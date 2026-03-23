@@ -1,47 +1,40 @@
 # nexcore-phenotype
 
-Adversarial test fixture generator for the NexVigilant Core kernel. It implements the **Phenotype** model, taking a schema (genotype) and producing intentionally mutated JSON values (phenotypes) to verify the robustness of drift detection and safety boundaries.
+Part of the [NexVigilant](https://nexvigilant.com) pharmacovigilance platform.
 
-## Intent
-To provide an automated, biologically-inspired mechanism for stress-testing data handlers and drift detectors. By generating phenotypes that exhibit specific "mutations" (e.g., type swaps, range expansions), the system can empirically verify its own ability to detect and mitigate data drift.
+## About NexVigilant
 
-## T1 Grounding (Lex Primitiva)
-Dominant Primitives:
-- **∂ (Boundary)**: The primary primitive for selecting and applying specific mutation strategies.
-- **μ (Mapping)**: Maps a baseline schema to a mutated JSON value.
-- **σ (Sequence)**: Management of mutation batches for exhaustive testing.
-- **κ (Comparison)**: Validates that applied mutations actually trigger the expected drift types.
+NexVigilant makes pharmacovigilance accessible. We build open computation tools for drug safety signal detection, causality assessment, and regulatory intelligence — because patient safety knowledge should be available to everyone willing to learn.
 
-## Mutation Types
-| Mutation | AI Agent Function | Expected Drift |
-| :--- | :--- | :--- |
-| **TypeMismatch** | fundemental type change (Int → Str) | `TypeMismatch` |
-| **AddField** | injecting extra fields into records | `ExtraField` |
-| **RemoveField** | deleting required fields from records | `MissingField` |
-| **RangeExpand** | pushing numbers beyond observed limits | `RangeExpansion` |
-| **StructureSwap** | replacing entire objects with primitives | `TypeMismatch` |
+**Live tools:** [mcp.nexvigilant.com](https://mcp.nexvigilant.com) — 193 MCP tools for AI-powered pharmacovigilance, free to connect.
 
-## SOPs for Use
-### Generating a Mutated Phenotype
-```rust
-use nexcore_phenotype::{mutate, Mutation};
+## Installation
 
-let phenotype = mutate(&schema, Mutation::TypeMismatch);
-// phenotype.data now contains a JSON value with incorrect types
+```toml
+[dependencies]
+nexcore-phenotype = { git = "https://github.com/nexvigilant/nexcore-phenotype" }
 ```
 
-### Verifying Drift Detection
-```rust
-let is_detected = nexcore_phenotype::verify(&schema, &phenotype);
-if is_detected {
-    println!("Success: Ribosome correctly detected the mutation.");
-}
-```
-
-## Key Components
-- **Phenotype**: The container for mutated data and its expected drift metadata.
-- **Mutation Engine**: The core logic for applying various structural and scalar transformations.
-- **Verification Loop**: Integration with `nexcore-ribosome` to confirm drift detection efficacy.
+> **Note:** This crate was developed as part of the [nexcore](https://github.com/nexvigilant) workspace. Some dependencies may reference workspace-level configuration. See individual `Cargo.toml` for details.
 
 ## License
-Proprietary. Copyright (c) 2026 NexVigilant LLC. All Rights Reserved.
+
+**Personal, non-commercial use only.** See [LICENSE](LICENSE) for full terms.
+
+Organizations of any kind must have explicit written permission for use.
+Contact [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com) for licensing.
+
+## Contributing
+
+Contributions are welcome under the following terms:
+
+1. **Fork & PR.** Fork this repository, make your changes, and submit a pull request.
+2. **CLA.** By submitting a pull request, you agree that your contributions become the property of NexVigilant LLC under the same license terms.
+3. **Code quality.** All Rust code must pass `cargo clippy -- -D warnings` and `cargo fmt --check`.
+4. **Tests.** New functionality should include tests. Run `cargo test --lib` before submitting.
+
+For questions or discussion, open an issue or reach out at [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com).
+
+---
+
+Built by [NexVigilant LLC](https://nexvigilant.com) — Pharmacovigilance for NexVigilants.
